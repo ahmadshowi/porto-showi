@@ -13,6 +13,7 @@ import Certifications from '@/components/Certifications'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
 import CursorGlow from '@/components/CursorGlow'
+import CommandPalette from '@/components/CommandPalette'
 import SmoothScroll from '@/components/SmoothScroll'
 
 export default function Home() {
@@ -24,6 +25,7 @@ export default function Home() {
     <MotionConfig reducedMotion="user">
       <div className="noise" />
       <CursorGlow />
+      <CommandPalette />
       <AnimatePresence>
         {!introComplete && (
           <IntroAnimation

@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { Syne, Space_Mono } from 'next/font/google'
 import 'lenis/dist/lenis.css'
 import './globals.css'
+import { Analytics } from '@vercel/analytics/next'
+import { siteDescription as description, siteTitle, siteUrl } from '@/lib/site'
 
 const syne = Syne({
   subsets: ['latin'],
@@ -16,14 +18,21 @@ const spaceMono = Space_Mono({
   variable: '--font-mono',
 })
 
-const description =
-  'System Analyst at PT Pusaka Nagara. Business analysis, system analysis, and full-stack development.'
-
 export const metadata: Metadata = {
-  title: 'Ahmad Showi — System Analyst',
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
   description,
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Ahmad Showi — System Analyst',
+    type: 'website',
+    url: siteUrl,
+    siteName: 'Ahmad Showi',
+    title: siteTitle,
+    description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteTitle,
     description,
   },
 }
@@ -47,7 +56,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   )
 }

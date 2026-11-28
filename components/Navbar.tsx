@@ -2,6 +2,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useState } from 'react'
 import { scrollToTarget, useScrollLock } from './SmoothScroll'
+import { OPEN_PALETTE_EVENT } from './CommandPalette'
 
 const navItems = [
   { label: 'About', href: '#about' },
@@ -64,6 +65,19 @@ export default function Navbar() {
               </button>
             </motion.li>
           ))}
+          <motion.li
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: navItems.length * 0.05 + 0.2 }}
+          >
+            <button
+              onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
+              aria-label="Open command palette"
+              className="font-mono text-[10px] text-text-dim border border-border px-2 py-1 hover:border-accent hover:text-accent transition-colors duration-200"
+            >
+              ⌘K
+            </button>
+          </motion.li>
         </ul>
 
         {/* Mobile hamburger */}
