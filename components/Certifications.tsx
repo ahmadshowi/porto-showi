@@ -32,7 +32,7 @@ const certifications: Cert[] = [
     issuer: 'Badan Nasional Sertifikasi Profesi (BNSP)',
     date: '2026',
     validity: 'Jun 2026 — Jun 2029',
-    link: '',
+    link: 'https://drive.google.com/file/d/195WOfpFwbCJ2sffladTiwd5OHBy7yb0x/view?usp=sharing',
     logo: '/images/LogoBNSP.png',
     color: '29, 78, 216',
   },
@@ -41,7 +41,7 @@ const certifications: Cert[] = [
     issuer: 'Badan Nasional Sertifikasi Profesi (BNSP)',
     date: '2025',
     validity: 'Jul 2025 — Jul 2028',
-    link: '',
+    link: 'https://drive.google.com/file/d/1O_h1ha6LxHMew1rml4fXKJZyq1SvPovC/view?usp=sharing',
     logo: '/images/LogoBNSP.png',
     color: '29, 78, 216',
   },
@@ -49,7 +49,7 @@ const certifications: Cert[] = [
     name: 'MagangHub',
     issuer: 'Kementerian Ketenagakerjaan RI',
     date: '2026',
-    link: '',
+    link: 'https://drive.google.com/file/d/1xPPi4KxjdU097lXGwd4SduFDrF-HhjNo/view?usp=sharing',
     logo: '/images/maganghub.png',
     color: '22, 163, 74',
   },
@@ -206,7 +206,7 @@ export default function Certifications() {
             <motion.div
               key={cert.name}
               onMouseMove={trackPointer}
-              className="group relative border border-border bg-surface p-8 md:p-9 overflow-hidden hover:border-white/20 transition-colors duration-300 flex flex-col"
+              className="group relative border border-border bg-surface p-8 md:p-9 overflow-hidden hover:border-white/20 transition-colors duration-300 flex flex-col cursor-pointer"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: i * 0.12 }}
@@ -222,6 +222,15 @@ export default function Certifications() {
                 className="absolute left-0 top-0 h-full w-px"
                 style={{ background: `rgb(${cert.color})` }}
               />
+              {cert.link && (
+                <a
+                  href={cert.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${cert.name} certificate`}
+                  className="absolute inset-0 z-20 focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
+                />
+              )}
 
               <div className="relative z-10 flex items-start justify-between mb-10">
                 <Image
@@ -254,15 +263,10 @@ export default function Certifications() {
                     </span>
                   )}
                   {cert.link && (
-                    <a
-                      href={cert.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-xs text-text-dim hover:text-accent transition-colors"
-                    >
+                    <span className="inline-flex items-center gap-1 font-mono text-xs text-text-dim group-hover:text-accent transition-colors">
                       View credential
                       <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
+                    </span>
                   )}
                 </div>
               )}
