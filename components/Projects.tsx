@@ -16,8 +16,8 @@ type Project = {
 const projectList: Project[] = [
   {
     title: 'IBOZ ERP System',
-    desc: 'ERP system at PT Pusaka Nagara. As System Analyst I analyze business processes across departments, write system specifications, and validate features with the Django development team.',
-    tags: ['Django'],
+    desc: 'ERP system at PT Pusaka Nagara. As System Analyst I analyze business processes across departments, write BRD/FRD and system specifications, design the integration with client systems (data mapping, sync, gap analysis), and validate features with the Django development team through UAT.',
+    tags: ['Django', 'ERP Integration', 'UAT'],
     link: '',
     images: [
       '/images/iboz.jpg',

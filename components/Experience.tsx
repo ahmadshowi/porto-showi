@@ -14,6 +14,7 @@ type Item = {
   image?: string
   mark?: string // monogram shown when there's no image
   desc: string
+  highlights?: string[]
 }
 
 const folders: { title: string; unit: string; items: Item[] }[] = [
@@ -25,25 +26,28 @@ const folders: { title: string; unit: string; items: Item[] }[] = [
         title: 'PT Pusaka Nagara',
         role: 'System Analyst',
         project: 'IBOZ ERP',
-        period: '2026 — Present',
+        period: 'Jul 2026 — Present',
         mark: 'PN',
-        desc: 'System Analyst for IBOZ, the company\'s ERP system. Analyzing business processes, writing system specifications, and working between stakeholders and the Django development team to make sure what gets built matches what the business needs.'
+        desc: 'System Analyst for IBOZ, the company\'s ERP system, and its integration with client systems. I analyze business processes, design workflows and business rules, write BRD/FRD for the Django team, and map how data moves between IBOZ and client systems (data mapping, sync mechanisms, gap analysis) so every exchange stays accurate.',
+        highlights: ['ERP Integration', 'Data Mapping', 'Sync & Gap Analysis', 'BRD / FRD', 'UAT']
       },
       {
         title: 'AirNav Indonesia',
         role: 'Business Analyst',
         project: 'NavEvent',
-        period: '2025 — 2026',
+        period: 'Oct 2025 — Apr 2026',
         image: '/images/airnav.png',
-        desc: 'Business Analyst for NavEvent, internal enterprise event reporting application focused on workflow analysis and requirement gathering.'
+        desc: 'Business Analyst for NavEvent, internal enterprise event reporting application focused on workflow analysis and requirement gathering.',
+        highlights: ['Requirement Gathering', 'BRD / FSD', 'Use Case & User Flow', 'UAT']
       },
       {
         title: 'AirNav Indonesia',
         role: 'System Analyst',
         project: 'STREAM',
-        period: '2025 — 2026',
+        period: 'Oct 2025 — Apr 2026',
         image: '/images/airnav.png',
-        desc: 'System Analyst for STREAM, translating business needs into system specs, process flow, and feature validation.'
+        desc: 'System Analyst for STREAM, translating business needs into system specs, process flow, and feature validation.',
+        highlights: ['System Specs', 'Process Flow', 'Feature Validation', 'UAT']
       }
     ]
   },
@@ -71,19 +75,19 @@ const folders: { title: string; unit: string; items: Item[] }[] = [
       },
       {
         title: 'Rental Mobil Transbulevard',
-        period: '2025',
+        period: 'Apr 2025 — May 2026',
         image: '/images/bulevard.png',
         desc: 'Built a modern car rental website with booking management and admin dashboard.'
       },
       {
         title: 'Sistem Manajemen Bengkel HS Motor',
-        period: '2025',
+        period: 'Feb — Mar 2025',
         image: '/images/hsmotor.jpg',
         desc: 'Workshop management system with service scheduling, spare part tracking, and finance reports.'
       },
       {
         title: 'SPK Dana Bansos Cianjur',
-        period: '2025',
+        period: 'Jun 2025 — Jul 2026',
         image: '/images/cianjur.png',
         desc: 'Decision support system for social fund distribution with analytics dashboard.'
       },
@@ -141,6 +145,22 @@ export default function Experience() {
                 <span className="font-mono text-xs md:text-sm text-text-dim">
                   {item.project ? `${item.title} · ${item.project}` : item.title}
                 </span>
+                {item.highlights && (
+                  <ul className="md:col-start-2 md:col-span-2 flex flex-wrap gap-2 mt-2">
+                    {item.highlights.map((tag, ti) => (
+                      <motion.li
+                        key={tag}
+                        className="font-mono text-[10px] uppercase tracking-wider text-text-dim border border-border px-2 py-1 hover:border-accent hover:text-accent transition-colors duration-200"
+                        initial={{ opacity: 0, y: 6 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.2 + ti * 0.05 }}
+                        viewport={{ once: true }}
+                      >
+                        {tag}
+                      </motion.li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ol>
@@ -219,6 +239,18 @@ export default function Experience() {
                       <p className="text-xs md:text-sm text-text-dim mt-2 md:mt-3 leading-relaxed">
                         {item.desc}
                       </p>
+                      {item.highlights && (
+                        <div className="flex flex-wrap gap-2 mt-3">
+                          {item.highlights.map((tag) => (
+                            <span
+                              key={tag}
+                              className="font-mono text-[10px] text-accent bg-accent/10 border border-accent/20 rounded-full px-2.5 py-0.5"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </motion.div>
                 ))}
